@@ -5,6 +5,7 @@ import { Cta, CtaBand, Eyebrow, Reveal, SectionHead, seo } from "@/components/si
 import { journey, process, services } from "@/components/site/data";
 import { cn } from "@/lib/utils";
 import { PortfolioSection, SalesProofSection, TestimonialsSection } from "@/components/site/ProofSections";
+import { PricingSection } from "@/components/site/PricingSection";
 import { FaqSection } from "@/components/site/FaqSection";
 import { HealthCheckSection } from "@/components/site/HealthCheck";
 import { CALENDLY_URL } from "@/components/site/CalendlyEmbed";
@@ -32,6 +33,7 @@ function Home() {
       <OnePartner />
       <TestimonialsSection />
       <ProcessSection />
+      <PricingSection />
       <WhySection />
       <FaqSection />
       <CtaBand />
