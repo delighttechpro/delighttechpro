@@ -1,5 +1,6 @@
-import { Check } from "lucide-react";
-import { Cta, Reveal, SectionHead } from "./ui";
+import { CircleCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Reveal } from "./ui";
 import { cn } from "@/lib/utils";
 
 const plans = [
@@ -24,30 +25,43 @@ export function PricingSection() {
   return (
     <section id="pricing" className="border-t border-border bg-secondary/40 py-12 md:py-16" aria-labelledby="pricing-heading">
       <div className="container-site">
-        <SectionHead eyebrow="Pricing" title={<span id="pricing-heading">Shopify Growth Plans</span>} />
-        <Reveal><p className="mt-4 max-w-2xl text-lg text-muted-foreground">Complete Shopify & eCommerce solutions to build, optimize, and scale your business.</p></Reveal>
-        <div className="mt-10 grid items-start gap-6 lg:grid-cols-3">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <h2 id="pricing-heading" className="font-display text-3xl font-semibold md:text-5xl">Shopify Growth Plans</h2>
+          <p className="mt-4 text-base text-muted-foreground md:text-lg">Complete Shopify & eCommerce solutions to build, optimize, and scale your business.</p>
+        </Reveal>
+        <div className="mx-auto mt-10 grid max-w-6xl items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
           {plans.map((p, i) => (
-            <Reveal key={p.name} delay={i * 100}>
+            <Reveal key={p.name} delay={i * 100} className="h-full">
               <article className={cn(
-                "relative flex h-full flex-col rounded-2xl border bg-card p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl",
-                p.featured ? "border-primary ring-2 ring-primary lg:-mt-3" : "border-border",
+                "relative flex h-full flex-col overflow-hidden rounded-xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl",
+                p.featured ? "border-2 border-primary" : "border-border",
               )}>
                 {p.featured && (
-                  <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-foreground">Most Recommended</span>
+                  <span className="absolute right-0 top-0 rounded-bl-lg bg-primary px-3 py-1 text-[11px] font-semibold text-primary-foreground">Most Recommended</span>
                 )}
-                <h3 className="font-display text-2xl font-semibold">{p.name}</h3>
-                <p className="mt-4 font-display text-5xl font-semibold">{p.price}</p>
-                <p className="mt-4 text-sm text-muted-foreground">{p.description}</p>
-                <ul className="mt-6 space-y-3 border-t border-border pt-6">
+                <h3 className={cn("font-display text-xl font-semibold", p.featured && "mt-3")}>{p.name}</h3>
+                <p className="mt-1 text-sm text-primary/80">{p.description}</p>
+                <p className="mt-5 flex items-baseline gap-1.5">
+                  <span className="font-display text-4xl font-bold">{p.price}</span>
+                  <span className="text-sm text-muted-foreground">one-time</span>
+                </p>
+                <ul className="mt-5 flex-1 space-y-2.5">
                   {p.features.map((f) => (
-                    <li key={f} className="flex gap-3 text-sm">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                      <span>{f}</span>
+                    <li key={f} className="flex gap-2.5 text-sm">
+                      <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span className="min-w-0">{f}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8"><Cta to="/contact" variant={p.featured ? "primary" : "ghost"}>Get Started</Cta></div>
+                <Link
+                  to="/contact"
+                  className={cn(
+                    "mt-8 block rounded-lg border py-2.5 text-center text-sm font-semibold transition-colors",
+                    p.featured ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90" : "border-border bg-card hover:border-primary hover:text-primary",
+                  )}
+                >
+                  Get Started
+                </Link>
               </article>
             </Reveal>
           ))}
