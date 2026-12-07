@@ -29,3 +29,6 @@
 - [x] Move Recent Work after Why One Partner, followed by video-only Sales Proof.
 - [x] Add site-wide WhatsApp chat with the one-hour response message.
 - [x] Derive an icon-only favicon from the uploaded logo and verify the changes.
+
+# SEO visibility follow-up
+- [x] Re-run the SEO foundations review after approval; all nine current findings pass, so no failing SEO fixes were needed.
