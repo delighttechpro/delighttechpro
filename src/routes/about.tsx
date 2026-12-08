@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Cta, CtaBand, PageHero, Reveal, SectionHead, seo } from "@/components/site/ui";
 import { CALENDLY_URL, CalendlyEmbed } from "@/components/site/CalendlyEmbed";
+import founderPortrait from "@/assets/samuel-arise-headshot.png.asset.json";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -40,9 +41,47 @@ function Page() {
           </div>
         </Reveal>
       </section>
+      <FounderStory />
       <BookingSection />
       <CtaBand />
     </>
+  );
+}
+
+function FounderStory() {
+  return (
+    <section className="container-site py-12 md:py-16">
+      <div className="grid gap-10 md:grid-cols-12 md:gap-14">
+        <Reveal className="md:col-span-4">
+          <img
+            src={founderPortrait.url}
+            alt="Samuel Arise, Founder and CEO of DelightTech Pro"
+            className="aspect-[4/5] w-full object-cover object-top"
+          />
+        </Reveal>
+        <article className="md:col-span-8">
+          <Reveal>
+            <p className="eyebrow text-muted-foreground">From the founder</p>
+            <h2 className="mt-5 text-4xl font-semibold md:text-5xl">The Story Behind DelightTech Pro</h2>
+            <p className="mt-4 font-medium text-foreground">A message from Samuel Arise, Founder &amp; CEO</p>
+          </Reveal>
+          <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p>Every business starts somewhere. Sometimes, it begins with an idea. Sometimes, it begins with a problem that keeps showing up, a challenge that people struggle to overcome, or simply the realization that something could be done better.</p>
+            <p>For me, it was about looking at the eCommerce world and realizing that having an online store was only the beginning.</p>
+            <p>I came across the bigger picture of what store owners were dealing with. Building a beautiful Shopify store was one thing, but getting people to notice it, trust it, make a purchase, and eventually become returning customers was an entirely different challenge.</p>
+            <p>A store could have great products and a beautiful design, yet still struggle to generate sales. Some business owners were trying different marketing strategies, working with different service providers, and investing in solutions without having everything work together.</p>
+            <p>I began to see that businesses didn&apos;t just need someone to build their websites. They needed people who understood the entire journey behind running and growing an online business.</p>
+            <p>That was the thinking behind DelightTech Pro.</p>
+            <p>I wanted to build something that brought the important pieces together: eCommerce development, Shopify store design, conversion optimization, SEO, and digital marketing. Not just to deliver services, but to help business owners make better decisions, create stronger customer experiences, and build stores with a clearer path towards growth.</p>
+            <p>Today, DelightTech Pro represents that commitment.</p>
+            <p>I believe every serious business deserves more than a website that simply looks good. It deserves a digital experience that communicates value, earns trust, and gives customers a reason to take action.</p>
+            <p>And that&apos;s what we&apos;re here to work towards.</p>
+            <p className="font-display text-xl font-medium text-foreground md:text-2xl">We&apos;re not here just to build online stores. We&apos;re here to help build the businesses behind them.</p>
+            <p className="pt-2 text-sm font-medium text-foreground">— Samuel Arise<br />Founder &amp; CEO, DelightTech Pro</p>
+          </div>
+        </article>
+      </div>
+    </section>
   );
 }
 
