@@ -54,7 +54,7 @@ function FounderStory() {
       <div className="grid gap-10 md:grid-cols-12 md:gap-14">
         <Reveal className="md:col-span-4">
           <img
-            src={founderPortrait.url}
+            src={`https://delighttechpro.lovable.app${founderPortrait.url}`}
             alt="Samuel Arise, Founder and CEO of DelightTech Pro"
             className="aspect-[4/5] w-full object-cover object-top"
           />
